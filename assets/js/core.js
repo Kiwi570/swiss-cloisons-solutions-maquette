@@ -174,7 +174,7 @@
   if (window.ResizeObserver) { var roH = new ResizeObserver(mesure); if (hd) roH.observe(hd); if (dock) roH.observe(dock); }
   window.addEventListener('resize', mesure);
   /* la barre du bas n'apparaît qu'une fois le héros dépassé */
-  var heroSec = d.querySelector('.hero, .fiche-hero, .legal-hero'), heroVu = !!heroSec;
+  var heroSec = d.querySelector('.hero, .fiche-hero, .legal-hero, .ph'), heroVu = !!heroSec;
   if (heroSec && window.IntersectionObserver) {
     new IntersectionObserver(function (en) { heroVu = en[0].isIntersecting; onScroll(); }).observe(heroSec);
   }

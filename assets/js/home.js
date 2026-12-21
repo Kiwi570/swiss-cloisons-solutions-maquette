@@ -236,9 +236,11 @@
     var lake = mk('path', { d: path, 'class': 'lac' });
     svg.__lake = lake;
     var T = function (k, fr) { return SCS.t(k, fr); };
-    var reg = [['carte.ge', 'Canton de Genève', 6.0, 46.1, 'start'], ['carte.vd', 'Canton de Vaud', 6.6, 46.58], ['carte.fr', 'France voisine', 6.58, 46.3]];
+    var reg = [['carte.ge', 'Canton de Genève', 6.0, 46.1, 'start'], ['carte.vd', 'Canton de Vaud', 6.3, 46.6]];
     reg.forEach(function (r) { var p = proj(r[2], r[3]); var t = mk('text', { x: p[0].toFixed(0), y: p[1].toFixed(0), 'class': 'region', 'text-anchor': r[4] || 'middle' }); t.textContent = T(r[0], r[1]); });
-    var villes = [['Genève', 6.143, 46.204, -8, -10, 'end'], ['Nyon', 6.239, 46.383, -8, -4, 'end'], ['Lausanne', 6.632, 46.519, 0, -10, 'middle'], ['Montreux', 6.911, 46.433, 8, -6, 'start'], ['Annemasse', 6.235, 46.193, 8, 14, 'start'], ['Thonon', 6.479, 46.371, 0, 18, 'middle'], ['Évian', 6.59, 46.401, 8, 16, 'start'], ['Morges', 6.498, 46.511, -6, -10, 'end']];
+    var villes = [['Genève', 6.143, 46.204, -8, -10, 'end'], ['Nyon', 6.239, 46.383, -8, -4, 'end'], ['Lausanne', 6.632, 46.519, 0, -10, 'middle'], ['Montreux', 6.911, 46.433, 8, -6, 'start'], ['Vevey', 6.843, 46.462, 6, -10, 'start'], ['Rolle', 6.337, 46.459, -8, -6, 'end'], ['Morges', 6.498, 46.511, -6, -10, 'end']];
+    /* le reste de la Suisse romande, hors cadre : indiqué par des flèches */
+    [['carte.a1', 'Neuchâtel · Jura ↑', 6.72, 46.6, 'middle', 14], ['carte.a2', 'Fribourg ↗', 7.02, 46.57, 'start', 0], ['carte.a3', 'Valais →', 7.0, 46.36, 'start', 0]].forEach(function (a) { var p = proj(a[2], a[3]); var t = mk('text', { x: p[0].toFixed(0), y: (p[1] + a[5]).toFixed(0), 'class': 'ailleurs region', 'text-anchor': a[4] }); t.textContent = T(a[0], a[1]); });
     villes.forEach(function (v) {
       var p = proj(v[1], v[2]);
       var g = mk('g', { 'class': 'ville' });
@@ -249,7 +251,7 @@
     mk('circle', { cx: c[0], cy: c[1], r: 8, 'class': 'pulse' }); mk('circle', { cx: c[0], cy: c[1], r: 8, 'class': 'pulse' }); mk('circle', { cx: c[0], cy: c[1], r: 8, 'class': 'pulse' });
     var pin = mk('g', { 'class': 'pin' });
     mk('circle', { cx: c[0], cy: c[1], r: 6.5 }, pin);
-    mk('circle', { cx: c[0], cy: c[1], r: 2.2, fill: '#F3F2EE' }, pin);
+    mk('circle', { cx: c[0], cy: c[1], r: 2.2, fill: '#F5F0E7' }, pin);
     var lab = mk('text', { x: c[0] - 14, y: c[1] + 22, 'text-anchor': 'end', 'class': 'region', style: 'fill: var(--vert); letter-spacing: .08em' }, pin); lab.textContent = 'Carouge · SCS';
     var e = mk('g', { 'class': 'echelle', transform: 'translate(580 400)' });
     var km10 = 10 / 77.5 * 720 * 0.69 * 0.98;

@@ -6,10 +6,10 @@
   var C30 = Math.cos(Math.PI / 6), S30 = 0.5, U = 34;
   var W = 8, D = 6, H = 4.2, ZF = -1.3, ZC = H + 1.3;
   var COL = {
-    tile: '#2B3135', tileS: '#4E575D', side: '#20252A', ped: '#79848A', hole: '#111417',
-    glass: 'rgba(143,194,186,.22)', glassS: '#B3BBBE', band: 'rgba(243,242,238,.34)', joint: 'rgba(255,255,255,.42)',
-    ceil: 'rgba(243,242,238,.05)', ceilS: '#5C666C', light: '#F6F6F2', guide: '#4E575D', text: '#A7AFB2',
-    opaque: '#3C4449', opaqueS: '#818B90', plaster: '#C9CED0', plasterSide: '#8E979B', fireS: '#C09068', dot: '#8FC2BA'
+    tile: '#27374B', tileS: '#4A5F78', side: '#1D2A3A', ped: '#79848A', hole: '#0F1722',
+    glass: 'rgba(169,195,218,.24)', glassS: '#B3BBBE', band: 'rgba(245,240,231,.34)', joint: 'rgba(255,255,255,.42)',
+    ceil: 'rgba(245,240,231,.05)', ceilS: '#5C666C', light: '#F6F6F2', guide: '#4E575D', text: '#A7AFB2',
+    opaque: '#3A4B60', opaqueS: '#818B90', plaster: '#C9CED0', plasterSide: '#8E979B', fireS: '#C09068', dot: '#A9C3DA'
   };
   function P(x, y, z) { return [(x - y) * C30 * U, (x + y) * S30 * U - z * U]; }
   function pts(arr) { return arr.map(function (p) { var q = P(p[0], p[1], p[2]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
@@ -70,7 +70,7 @@
     for (var i = 0; i <= W; i++) this.peds.push(this.ped(i, D, pg));
     for (var j = 0; j < D; j++) this.peds.push(this.ped(W, j, pg));
     el('polygon', { points: pts([[0, D, ZF], [W, D, ZF], [W, D, ZF - 0.14], [0, D, ZF - 0.14]]), fill: COL.side }, g);
-    el('polygon', { points: pts([[W, 0, ZF], [W, D, ZF], [W, D, ZF - 0.14], [W, 0, ZF - 0.14]]), fill: '#1A1E22' }, g);
+    el('polygon', { points: pts([[W, 0, ZF], [W, D, ZF], [W, D, ZF - 0.14], [W, 0, ZF - 0.14]]), fill: '#18222F' }, g);
     this.hole = el('polygon', { points: pts([[5, 4, ZF], [6, 4, ZF], [6, 5, ZF], [5, 5, ZF]]), fill: COL.hole, opacity: 0 }, g);
     this.floorTiles = [];
     for (var y = 0; y < D; y++) for (var x = 0; x < W; x++) {
@@ -236,7 +236,7 @@
     ['plancher', 'cloisons', 'plafond'].forEach(function (k) {
       var o = (layer === 'sav' || layer === k || !layer) ? 1 : 0.32;
       if (g) g.to(self.g[k], { opacity: o, duration: 0.6 }); else self.g[k].setAttribute('opacity', o);
-      if (self.labels[k]) self.labels[k].setAttribute('fill', (layer === k) ? '#F3F2EE' : COL.text);
+      if (self.labels[k]) self.labels[k].setAttribute('fill', (layer === k) ? '#F5F0E7' : COL.text);
     });
   };
   IsoRoom.prototype.setType = function (type, animate) {
@@ -268,7 +268,7 @@
         }
       } else self.g[k].setAttribute('opacity', o);
       self['_was' + k] = vis;
-      if (self.labels[k]) self.labels[k].setAttribute('fill', vis ? '#F3F2EE' : COL.text);
+      if (self.labels[k]) self.labels[k].setAttribute('fill', vis ? '#F5F0E7' : COL.text);
     });
     if (on.sav && !this._wassav) this.scan();
     this._wassav = !!on.sav;

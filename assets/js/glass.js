@@ -78,7 +78,7 @@ void main() {
     float dots = (1.0 - smoothstep(0.18, 0.26, length(cell))) * 0.03;
     col = mix(col, mix(b, vec3(0.972, 0.984, 0.98), 0.58) + dots, band);
   }
-  col = mix(col, col * vec3(0.9, 0.985, 0.97) + vec3(0.0, 0.022, 0.02), 0.8 * inP);
+  col = mix(col, col * vec3(0.93, 0.965, 1.0) + vec3(0.0, 0.012, 0.03), 0.8 * inP);
 
   float s = uv.x * 0.55 + uv.y * 0.9 - (c * 0.55 + 0.52) - sin(uTime * 0.25) * 0.05;
   float streak = exp(-pow(s / 0.06, 2.0)) * 0.15 + exp(-pow((s - 0.16) / 0.014, 2.0)) * 0.09;
@@ -98,7 +98,7 @@ void main() {
   float outD = min(abs(uv.x - l), abs(uv.x - r)) / px;
   col *= mix(0.94 + 0.06 * smoothstep(0.0, 60.0, outD) * 0.0, 1.0, inP);
   col *= 1.0 - (1.0 - inP) * 0.12 * exp(-outD / 18.0);
-  col = mix(vec3(0.953, 0.949, 0.933), col, smoothstep(0.0, 1.0, uIntro));
+  col = mix(vec3(0.961, 0.941, 0.906), col, smoothstep(0.0, 1.0, uIntro));
   gl_FragColor = vec4(col, 1.0);
 }
 `;
